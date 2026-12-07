@@ -1,25 +1,9 @@
 # M202A Project
 
-The project website is in [`index.html`](index.html). Implemented modules are organized in their own directories.
+The [project website](index.html) describes the indoor localization and Wi-Fi mapping project.
 
-## Visual localization
+## RoomLocate Desktop 11.26.1
 
-[`visual_localization/`](visual_localization/) contains the v1.4 local visual localization application, including its Python package, web interface, tests, dependency files, launch scripts, and documentation.
+[RoomLocate_Desktop](RoomLocate_Desktop/) contains the desktop localization app. On macOS, install Python 3.11 or 3.12, then open `RoomLocate_Desktop/Start_on_Mac.command`. The first launch downloads dependencies and model weights.
 
-From the repository root, start it with:
-
-```bash
-cd visual_localization
-bash run_web.command
-```
-
-See the [module README](visual_localization/README.md) for setup and usage, and the [reference-data guide](visual_localization/docs/WEB_UPLOAD.md) for supported imports.
-
-Once dependencies and enhanced-matching weights have been downloaded, the app can be started without running installation again:
-
-```bash
-cd visual_localization
-.venv/bin/python -m wifi_localization web --output outputs/web
-```
-
-Models, reference photos, generated databases, caches, and experiment outputs are supplied or created locally and are not included in this repository.
+See the [application README](RoomLocate_Desktop/README.md) and [reference-data guide](RoomLocate_Desktop/docs/WEB_UPLOAD.md).
