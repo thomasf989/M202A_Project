@@ -2,7 +2,11 @@
 
 The project website is in [`index.html`](index.html). Implemented modules are organized in their own directories.
 
-## Visual localization
+## RoomLocate Desktop 11.26.1
+
+[RoomLocate_Desktop/](RoomLocate_Desktop/) is the current desktop runtime. On macOS, open `Start_on_Mac.command` in that folder. The first launch installs dependencies and model weights.
+
+## Earlier visual localization module
 
 [`visual_localization/`](visual_localization/) contains the v1.4 local visual localization application, including its Python package, web interface, tests, dependency files, launch scripts, and documentation.
 
