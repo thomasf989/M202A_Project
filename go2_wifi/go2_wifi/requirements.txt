@@ -1,0 +1,5 @@
+rosbags==0.10.11
+numpy>=1.23,<3
+scipy>=1.9,<2
+plotly>=5,<7
+plyfile>=1,<2

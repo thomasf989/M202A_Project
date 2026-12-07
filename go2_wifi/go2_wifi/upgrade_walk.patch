@@ -1,0 +1,86 @@
+--- a/go2_dashboard.py
++++ b/go2_dashboard.py
+@@ -155,7 +155,7 @@
+                  for n in os.listdir(REC_DIR) if os.path.isdir(os.path.join(REC_DIR, n))),
+                 key=lambda x: x["name"], reverse=True)[:8]
+             self._free = round(self.free_gb())
+-        return {"running": running, "name": self.name, "groups": self.groups, "by": self.by,
++        return {"walk_status": getattr(NODE, "walk_status", ""), "running": running, "name": self.name, "groups": self.groups, "by": self.by,
+                 "secs": round(now - self.started) if running else 0, "mb": round(self.size / 1e6, 1),
+                 "error": self.error, "past": getattr(self, "_past", []), "free_gb": getattr(self, "_free", None)}
+ 
+@@ -260,6 +260,7 @@
+         super().__init__("go2_dashboard")
+         self.wifi_query = self.create_publisher(String, "/go2/wifi/query", 10)
+         self.wifi_reply = threading.Condition()
++        self.walk_status = ""
+         self.wifi_serial = threading.Lock()
+         self.wifi_latest = None
+         self.create_subscription(String, "/go2/wifi/status", self.on_wifi_status, 10)
+@@ -364,12 +365,17 @@
+     def stamp(self, key):
+         latest["stamps"][key] = time.time()
+ 
++    def survey_walk(self, session):
++        while session.poll() is None and session is REC.proc:
++            self.walk_status = self.sample_wifi("walk", expected_session=session)
++            time.sleep(1)
++
+     def on_wifi_status(self, msg):
+         with self.wifi_reply:
+             self.wifi_latest = json.loads(msg.data)
+             self.wifi_reply.notify_all()
+ 
+-    def sample_wifi(self, label):
++    def sample_wifi(self, label, expected_session=None):
+         if not re.fullmatch(r"[A-Za-z0-9_-]{1,32}", label):
+             return "Use a station label such as P1."
+         if not self.wifi_serial.acquire(blocking=False):
+@@ -377,6 +383,8 @@
+         try:
+             with REC.lock:
+                 session = REC.proc
++                if expected_session is not None and session is not expected_session:
++                    return "Recording changed."
+             with self.wifi_reply:
+                 self.wifi_latest = None
+                 start = time.time()
+@@ -657,9 +665,15 @@
+             client, ip = str(req.get("client", "")), self.client_address[0]
+             if "record" in req:                      # recording is independent of driving
+                 if req["record"]:
++                    walk = req.get("walk") is True
++                    if walk and not {"lidar","pose"}.issubset(req.get("groups", [])):
++                        return self.send_error(400, "Select Lidar and Robot pose for a walking survey")
+                     err = REC.start(req.get("groups", []), ip)
+                     if err:
+                         return self.send_error(409, err)
++                    NODE.walk_status = ""
++                    if walk:
++                        threading.Thread(target=NODE.survey_walk, args=(REC.proc,), daemon=True).start()
+                 else:
+                     REC.stop()
+             elif req.get("action") == "stop":        # anyone may stop the dog, always
+@@ -915,6 +929,7 @@
+ <span>Obstacle avoidance makes the dog slow down and stop near obstacles.</span></div>
+ </div></section>
+ <section class="wide"><h2>Robot Wi-Fi</h2>
++<label><input type="checkbox" id="wifiWalk"> Sample Wi-Fi while recording the walk</label> <output id="walkStatus"></output><br>
+ <label>Survey point <input id="wifiLabel" value="P1" maxlength="32"></label>
+ <button id="wifiRead" type="button">Read robot Wi-Fi</button> <output id="wifiResult"></output></section>
+ <section class="wide"><h2>Recording <span id="recnote"></span></h2>
+@@ -1067,12 +1082,12 @@
+ GROUPS.forEach(g=>$('r_'+g).addEventListener('change',()=>{try{localStorage.setItem('recGroups',JSON.stringify(GROUPS.filter(x=>$('r_'+x).checked)))}catch(e){}}));
+ $('gear').addEventListener('click',()=>{const h=!$('settings').hidden;$('settings').hidden=h;$('gear').setAttribute('aria-expanded',String(!h))});
+ let recRunning=false;
+-$('recbtn').addEventListener('click',async()=>{const body=recRunning?{record:false}:{record:true,groups:GROUPS.filter(g=>$('r_'+g).checked)};
++$('recbtn').addEventListener('click',async()=>{const body=recRunning?{record:false}:{record:true,walk:$('wifiWalk').checked,groups:GROUPS.filter(g=>$('r_'+g).checked)};
+  $('recbtn').disabled=true;try{const r=await fetch('/cmd',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+   if(!r.ok){const t=await r.text();const m=t.match(/<p>Message: (.*?)\./);$('recnote').innerHTML=`<span class="err">${m?m[1]:'Could not start ('+r.status+')'}</span>`}else $('recnote').textContent=''}
+  finally{$('recbtn').disabled=false}});
+ const hms=s=>[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':');
+-function renderRec(r){recRunning=r.running;$('recbtn').classList.toggle('on',r.running);$('recbtn').querySelector('span').textContent=r.running?'Stop recording':'Record';
++function renderRec(r){$('wifiWalk').disabled=r.running;$('walkStatus').textContent=r.walk_status||'';recRunning=r.running;$('recbtn').classList.toggle('on',r.running);$('recbtn').querySelector('span').textContent=r.running?'Stop recording':'Record';
+  $('recinfo').innerHTML=r.running?`<b>${hms(r.secs)}</b> · ${r.mb>1000?(r.mb/1000).toFixed(1)+' GB':r.mb+' MB'} · ${r.groups.join(', ')} · started from ${r.by}`
+   :(r.error?`<span class="err">${r.error}</span> · `:'')+(r.free_gb!=null?`${r.free_gb} GB free`:'');
+  $('past').innerHTML=r.past.length?'Saved recordings:<br>'+r.past.map(p=>`${p.name} · ${p.mb>1000?(p.mb/1000).toFixed(1)+' GB':p.mb+' MB'}`).join('<br>'):''}
