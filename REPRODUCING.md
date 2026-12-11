@@ -1,5 +1,7 @@
 # Reproducing Project P14
 
+This document provides detailed technical instructions for reproducing and verifying the experimental results, including environment setup, commands, data splits, and evaluation settings. For a step-by-step walkthrough of installing and using the system, see the [web-based reproduction guide](https://thomasf989.github.io/M202A_Project/reproduction.html).
+
 Start from a fresh clone of [M202A_Project](https://github.com/thomasf989/M202A_Project). The [final report](https://thomasf989.github.io/M202A_Project/) explains the methods and results. [Dataset sources and access](rooms/README.md) describes the inputs, and [saved evidence](artifacts/replay/) describes the checked-in tables.
 
 ## Audit the reported results
