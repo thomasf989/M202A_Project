@@ -13,7 +13,7 @@ You need a Mac with Xcode, [XcodeGen](https://github.com/yonaskolb/XcodeGen), an
 Run these commands from Terminal.
 
 ```bash
-git clone --single-branch --branch codex/iphone-wifi-explorer https://github.com/thomasf989/M202A_Project.git
+git clone --single-branch --branch codex/iphone-lab-demo https://github.com/thomasf989/M202A_Project.git
 cd M202A_Project
 bash tools/install_iphone_lab_demo.sh
 bash tools/install_opencv_ios.sh
@@ -62,4 +62,6 @@ Use the app's survey controls to export the selected map ID and import external 
 - **RoomMatch** is the team's fixed-size Core ML conversion of [LightGlue](https://github.com/cvg/LightGlue) with ALIKED features. [Apache 2.0 license](DemoAssets/LightGlue-LICENSE.txt)
 - [OpenCV](https://opencv.org/) provides native image processing and pose estimation. [OpenCV license](Resources/OpenCV-LICENSE.txt)
 
-See [validation notes](VALIDATION.md) for the limits of the course evaluation.
+## What was verified
+
+This release compiled for a generic arm64 iPhone target with Xcode 27.2. All eight simulator tests passed, and both bundled Core ML models returned the expected output shapes in a CPU smoke test on macOS. Live AR alignment and walking require a separate test in the lab. See the [validation notes](VALIDATION.md) for the course evaluation.
