@@ -14,13 +14,40 @@
   <h1>Reproduction guide</h1>
   <p>Start with the <a href="https://github.com/thomasf989/M202A_Project">project repository</a> and the <a href="artifacts/evaluation-summary.csv">aggregate results CSV</a>. The public code supports a new replay using your own data or a public dataset. The <a href="https://github.com/thomasf989/M202A_Project/tree/main/rooms">room data download guide</a> provides the recorded November 30 Go2 lab survey and 7-Scenes Fire example inputs. Repeating the full historical experiments also requires the other lab route, original Polycam captures, registered room bundle, and per-frame results.</p>
 
-  <h2>RoomLocate Desktop</h2>
+  <h2 id="roomlocate-desktop">RoomLocate Desktop</h2>
+  <h3>1. Launch the application</h3>
+  <p>Install Python 3.11 or 3.12 on your Mac before starting.</p>
   <ol>
-    <li>On macOS, install Python 3.11 or 3.12 and run <code>bash RoomLocate_Desktop/Start_on_Mac.command</code> from the repository root. The first launch installs dependencies and caches the model weights. See the <a href="https://github.com/thomasf989/M202A_Project/blob/37645420a996367a3701cfcbfa7542dab7e32672/RoomLocate_Desktop/README.md">desktop README</a>.</li>
-    <li>Add a room with a metric GLB and posed reference images in the same coordinate frame. Keep query images separate from the reference set. The <a href="https://github.com/thomasf989/M202A_Project/blob/37645420a996367a3701cfcbfa7542dab7e32672/RoomLocate_Desktop/docs/SEVEN_SCENES.md">7-Scenes import guide</a> covers the public dataset, split files, calibration, coordinate transforms, and batch testing. The <a href="https://github.com/thomasf989/M202A_Project/blob/37645420a996367a3701cfcbfa7542dab7e32672/RoomLocate_Desktop/docs/POSE_OUTPUT.md">pose-output specification</a> explains the exported position and orientation.</li>
-    <li>In the batch evaluation panel, run the held-out queries with the same reference database and calibration for each configuration. Use a 10 cm translation threshold and a 5° orientation threshold. Count every query in the denominator. Record the number of returned poses separately.</li>
-    <li>For a timing comparison, use the same CPU, model weights, thread settings, and preloaded room. Measure per-photo wall time including decode and solve. The report’s version comparison used 11.5.7 and 11.6.1 with 88 Polycam references and 22 held-out photos on a Linux CPU. The public desktop checkout is 11.26.1. Repeating the historical numbers requires the two benchmark versions and original inputs.</li>
+    <li>Download the <a href="https://github.com/thomasf989/M202A_Project">repository</a> and open the <code>RoomLocate_Desktop</code> folder. If you downloaded a ZIP, extract it first.</li>
+    <li>Double-click <code>Start_on_Mac.command</code> on your Mac.</li>
+    <li>If macOS blocks the launcher on the first attempt, open <strong>System Settings → Privacy &amp; Security</strong> and allow the launcher to open.</li>
+    <li>Keep the terminal window open while the launcher installs dependencies and downloads the model weights. Wait for the RoomLocate interface to open in your browser.</li>
   </ol>
+
+  <h3>2. Download the sample room</h3>
+  <p>Open the <a href="https://github.com/thomasf989/M202A_Project/tree/main/rooms">rooms folder</a>. Under <strong>7-Scenes Fire sequences</strong>, follow the Google Drive link and download these three files.</p>
+  <ul>
+    <li><code>fire.glb</code> contains the 3D model of the Fire room.</li>
+    <li><code>seq-01.zip</code> contains the reference images and poses for building the room database.</li>
+    <li><code>seq-03.zip</code> contains the held-out sequence for testing localization.</li>
+  </ul>
+
+  <h3>3. Create a room</h3>
+  <ol>
+    <li>In RoomLocate Desktop, click <strong>Add Room</strong> and enter a room name, such as <strong>Fire</strong>.</li>
+    <li>Drag <code>fire.glb</code> into the room model field and <code>seq-01.zip</code> into the reference-data field. Upload the reference ZIP directly.</li>
+    <li>Submit the room and wait for RoomLocate to finish building the reference database. Select the Fire room when it is ready.</li>
+  </ol>
+
+  <h3>4. Test visual localization</h3>
+  <ul>
+    <li><strong>Single photo.</strong> Extract <code>seq-03.zip</code> and upload one color image from the sequence. If RoomLocate returns a pose, inspect the estimated camera position and orientation in the 3D room viewer.</li>
+    <li><strong>Batch test.</strong> Scroll down to the batch evaluation section, upload <code>seq-03.zip</code> directly, and run the evaluation. Set the position threshold to 10 cm and the orientation threshold to 5°. A query passes when it meets both thresholds. Count all test images in the pass rate and report separately how many returned a pose.</li>
+  </ul>
+
+  <h3>Data availability</h3>
+  <p>The public Fire sequences let you run the localization workflow in the current desktop release (11.26.1). The historical timing comparison used versions 11.5.7 and 11.6.1 on the same Linux CPU, with 88 reference images and 22 held-out queries from a smartphone Polycam scan. We keep that scan private because it shows a private room.</p>
+  <p>For more detail, see the <a href="https://github.com/thomasf989/M202A_Project/blob/main/RoomLocate_Desktop/README.md">desktop README</a>, <a href="https://github.com/thomasf989/M202A_Project/blob/main/RoomLocate_Desktop/docs/SEVEN_SCENES.md">7-Scenes import guide</a>, and <a href="https://github.com/thomasf989/M202A_Project/blob/main/RoomLocate_Desktop/docs/POSE_OUTPUT.md">pose-output specification</a>.</p>
 
   <h2>Go2 capture and lab replay</h2>
   <p>For offline inspection, download the November 30 recording from the <a href="https://github.com/thomasf989/M202A_Project/tree/main/rooms">room data guide</a>. It contains JPG photos and <code>samples.jsonl</code>. The recorded route contains 343 frames and 327 distinct Wi-Fi measurements after deduplicating by <code>telemetry.wifi.sensor_unix_s</code>. The observed RSSI range is −51 to −23 dBm at 2417 MHz.</p>
