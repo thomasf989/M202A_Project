@@ -14,6 +14,7 @@
   <nav class="wrap" aria-label="Main navigation">
     <a class="brand" href="./">M202A <span>P14</span></a>
     <div class="links">
+      <a href="#iphone-demo">Demos</a>
       <a href="#approach">Approach</a>
       <a href="#results">Results</a>
       <a href="#team">Team</a>
@@ -30,11 +31,11 @@
         <h1 id="title">Visual Localization for Indoor Wi-Fi Mapping</h1>
         <p class="summary">A Go2 robot surveys Wi-Fi in a room. An iPhone uses a photo to find its place in the scan, then lets you walk through the signal map and tap a spot to see its estimated signal strength.</p>
         <p class="names">Thomas Fang · Jeffrey Lu · Yirui Wang</p>
-        <div class="actions"><a class="button" href="#results">Read the results</a><a class="text-link" href="#artifacts">Get the slides and code →</a></div>
+        <div class="actions"><a class="button" href="#iphone-demo">Watch the iPhone demo</a><a class="text-link" href="#results">Read the results →</a></div>
       </div>
       <figure class="hero-photo">
-        <img src="assets/go2-lab.jpg" alt="Unitree Go2 with survey equipment in an aisle between lab desks">
-        <figcaption>Go2 during the physical lab survey</figcaption>
+        <img src="assets/demos/iphone-demo.jpg" alt="Room Wi-Fi Explorer camera view overlaid with a green floor heatmap and an estimated signal reading" width="680" height="966">
+        <figcaption>Room Wi-Fi Explorer on iPhone</figcaption>
       </figure>
     </div>
   </section>
@@ -75,6 +76,41 @@
         <p>We query up to eight neighbors within the survey radius and weight nearby readings more heavily. Locations outside survey coverage stay blank. Interpolation estimates historical signal strength for one access point. Wall effects and throughput require separate measurements or models. Room preparation runs separately from offline use.</p>
       </article>
     </div>
+  </section>
+
+  <section class="wrap section demos" aria-label="Project demonstrations">
+    <article class="demo-feature" id="iphone-demo" aria-labelledby="iphone-demo-title">
+      <figure>
+        <video class="demo-video" controls playsinline preload="none" width="720" height="1280" poster="assets/demos/iphone-demo.jpg" aria-labelledby="iphone-demo-title">
+          <source src="assets/demos/iphone-demo.mp4" type="video/mp4">
+          <a href="assets/demos/iphone-demo.mp4">Open the iPhone demo video</a>
+        </video>
+        <figcaption>iPhone screen recording and footage from the lab</figcaption>
+      </figure>
+      <div class="demo-copy">
+        <h2 id="iphone-demo-title">Room Wi-Fi Explorer</h2>
+        <p>Yirui Wang built the iPhone app that turns the lab survey into a map you can walk through. The app localizes and queries the survey on the phone.</p>
+        <dl class="demo-steps">
+          <div><dt>Locate</dt><dd>The screen recording opens on <strong>Locate me</strong>. The app matches one camera frame to the room scan and places the floor heatmap.</dd></div>
+          <div><dt>Walk and tap</dt><dd>In the lab footage, the overlay follows the room as the phone moves. A tap shows the estimated Wi-Fi strength at that point in dBm.</dd></div>
+          <div><dt>Switch views</dt><dd>The app switches from the live camera to the scanned 3D map of the same room.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="demo-robot" id="go2-demo" aria-labelledby="go2-demo-title">
+      <div class="demo-copy">
+        <h2 id="go2-demo-title">Go2 lab survey</h2>
+        <p>Watch the Go2 travel between desks as the survey recorder logs its pose, camera frames, and Wi-Fi readings. Those readings supply the signal estimates shown on the iPhone.</p>
+      </div>
+      <figure>
+        <video class="demo-video" controls playsinline preload="none" width="540" height="960" poster="assets/demos/go2-demo.jpg" aria-labelledby="go2-demo-title">
+          <source src="assets/demos/go2-demo.mp4" type="video/mp4">
+          <a href="assets/demos/go2-demo.mp4">Open the Go2 survey video</a>
+        </video>
+        <figcaption>Physical Go2 survey in the lab</figcaption>
+      </figure>
+    </article>
   </section>
 
   <section class="results" id="results">
@@ -141,7 +177,7 @@
     <div class="three">
       <article class="panel"><h3>Thomas Fang</h3><p>Configured the Go2 development environment and tested robot connectivity. Worked with Jeffrey on the LiDAR-based survey visualization, tuned the signal color scale, and investigated coverage gaps.</p></article>
       <article class="panel"><h3>Jeffrey Lu</h3><p>Integrated Go2 capture and Raspberry Pi Wi-Fi readings with Thomas. Built RoomLocate Desktop, including room import, the interactive pose viewer, and JSON export. Ran photo-pose tests and desktop runtime comparisons.</p></article>
-      <article class="panel"><h3>Yirui Wang</h3><p>Built Room Wi-Fi Explorer and integrated on-device localization with ARKit walking. Implemented the heatmap, Camera and 3D Map views, and tap-to-read estimates. Prepared the lab room bundle and demonstrated the app on an iPhone.</p></article>
+      <article class="panel"><h3>Yirui Wang</h3><p>Built Room Wi-Fi Explorer and integrated on-device localization with ARKit walking. Implemented the heatmap, Camera and 3D Map views, and tap-to-read estimates. Prepared the lab room bundle and <a href="#iphone-demo">demonstrated the app on an iPhone</a>.</p></article>
     </div>
   </section>
 
@@ -157,7 +193,7 @@
       <article class="panel">
         <h3>Project repository</h3>
         <p><a href="https://github.com/thomasf989/M202A_Project">Browse the repository</a> or <a href="https://github.com/thomasf989/M202A_Project/blob/37645420a996367a3701cfcbfa7542dab7e32672/RoomLocate_Desktop/README.md">set up RoomLocate Desktop</a>. The <a href="reproduction.html">reproduction guide</a> covers the desktop setup, public replay inputs, robot recorder, iPhone baseline, and the data needed to reproduce the lab runs.</p>
-        <p><a href="artifacts/evaluation-summary.csv">Evaluation summary (CSV)</a> · <a href="https://drive.google.com/file/d/1ab8NrD6lpGDzxJHVJEze-l9tXO2SNXip/view">Robot demo recording</a> · <a href="https://drive.google.com/file/d/1f95vBjxmJZm6wirLlR9Aoq2GTQQtKirf/view">iPhone demo recording</a>. Drive may request access for recordings. The slide files are hosted on this website.</p>
+        <p><a href="artifacts/evaluation-summary.csv">Evaluation summary (CSV)</a> · <a href="#iphone-demo">iPhone demo</a> · <a href="#go2-demo">Go2 demo</a></p>
       </article>
     </div>
   </section>
