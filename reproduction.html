@@ -49,13 +49,38 @@
   <p>The public Fire sequences let you run the localization workflow in the current desktop release (11.26.1). The timing comparison used 88 reference images and 22 held-out queries from a room scanned with a smartphone using Polycam. This dataset cannot be shared publicly for privacy reasons.</p>
   <p>For more detail, see the <a href="https://github.com/thomasf989/M202A_Project/blob/main/RoomLocate_Desktop/README.md">desktop README</a>, <a href="https://github.com/thomasf989/M202A_Project/blob/main/RoomLocate_Desktop/docs/SEVEN_SCENES.md">7-Scenes import guide</a>, and <a href="https://github.com/thomasf989/M202A_Project/blob/main/RoomLocate_Desktop/docs/POSE_OUTPUT.md">pose-output specification</a>.</p>
 
-  <h2>Go2 capture and lab replay</h2>
-  <p>For offline inspection, download the November 30 recording from the <a href="https://github.com/thomasf989/M202A_Project/tree/main/rooms">room data guide</a>. It contains JPG photos and <code>samples.jsonl</code>. The recorded route contains 343 frames and 327 distinct Wi-Fi measurements after deduplicating by <code>telemetry.wifi.sensor_unix_s</code>. The observed RSSI range is −51 to −23 dBm at 2417 MHz.</p>
+  <h2 id="go2-capture">Go2 capture and lab replay</h2>
+  <h3>1. Connect the Go2</h3>
+  <p>Power on the Go2 and Raspberry Pi, connect the Mac and Raspberry Pi to the lab Wi-Fi, and start the configured Ubuntu virtual machine in UTM.</p>
+  <p>If Ubuntu cannot reach the robot, the following temporary route may be required in our lab network. The IP addresses may differ in other environments, and the temporary route may need to be restored after restarting Ubuntu.</p>
+  <pre><code>sudo ip route replace 172.17.39.82/32 via 192.168.64.1</code></pre>
+  <p>Start the original Go2 control console in Ubuntu and wait for the robot to connect.</p>
+  <pre><code>bash ~/go2/start_console.sh</code></pre>
+
+  <h3>2. Launch the survey recorder</h3>
+  <p>Install Python 3.9 or later on the Mac and follow the <a href="https://github.com/thomasf989/M202A_Project/tree/main/Go2_WiFi_Survey_Recorder">Go2 Wi-Fi Survey Recorder setup instructions</a>.</p>
+  <p>Double-click <code>Start.command</code> in the <code>Go2_WiFi_Survey_Recorder</code> folder. If macOS blocks the launcher, allow it to open in <strong>System Settings → Privacy &amp; Security</strong>.</p>
+  <p>The launcher opens the survey interface and connects to the Raspberry Pi via SSH. Enter the Raspberry Pi password if prompted, and keep the terminal window open during the survey.</p>
+
+  <h3>3. Record a survey</h3>
   <ol>
-    <li>Use the <a href="https://github.com/thomasf989/M202A_Project/tree/main/Go2_WiFi_Survey_Recorder">Go2 survey recorder and setup instructions</a> with a configured robot backend, camera, and Raspberry Pi. Record two routes through one room using the same access point and frequency. Verify that the log contains timestamped poses, camera frames, and signal readings.</li>
-    <li>Register both routes to a shared metric map. Deduplicate the survey by radio measurement timestamp. Use the first route as a baseline and both routes for the comparison. Keep the same query images out of both reference databases and report accepted poses and their differences from the chosen pose reference.</li>
-    <li>For the Wi-Fi comparison, hold out 30-second blocks with a 5-second buffer at each edge. Query both maps at the held-out positions. Report how many held-out readings each map can estimate. On positions with estimates from both, report the mean absolute difference from the recorded signal in dB.</li>
+    <li>Confirm that the Go2 camera feed, robot position, and Raspberry Pi Wi-Fi signal readings are updating.</li>
+    <li>Scroll down and click <strong>Start recording</strong>.</li>
+    <li>Move the robot using either the survey interface or the original Go2 control console. Select <strong>Enable driving</strong> when using the survey interface.</li>
+    <li>Click <strong>Stop recording</strong> when finished.</li>
   </ol>
+  <p>Camera images, robot poses, and Wi-Fi measurements are recorded approximately once per second and saved in the <code>recordings/</code> folder inside the survey recorder directory.</p>
+
+  <h3>4. Offline data inspection</h3>
+  <p>A previously recorded lab survey is available in the <a href="https://github.com/thomasf989/M202A_Project/tree/main/rooms">rooms folder</a>. The recording contains JPG photos and <code>samples.jsonl</code> and can be inspected without access to the physical robot or Raspberry Pi.</p>
+  <p>The November 30 survey contains 343 camera frames and 327 distinct Wi-Fi measurements after deduplicating by <code>telemetry.wifi.sensor_unix_s</code>, with RSSI ranging from −51 to −23 dBm at 2417 MHz.</p>
+  <p>Changes in the room may affect localization and Wi-Fi mapping results when using previously collected survey data.</p>
+
+  <h3>5. Evaluation procedure</h3>
+  <ul>
+    <li><strong>Localization.</strong> Register both survey routes in the same metric coordinate system. Compare the single-route and combined-route reference databases using the same held-out query images. Report localization success and pose errors relative to the reference poses.</li>
+    <li><strong>Wi-Fi mapping.</strong> Record both routes using the same access point and frequency. Deduplicate measurements by timestamp. Use 30-second held-out blocks with 5-second buffers at each edge. Compare coverage and mean absolute error (MAE) in dB across the two maps, calculating MAE over locations covered by both.</li>
+  </ul>
 
   <h2>Build the final iPhone demo</h2>
   <p>The <a href="https://github.com/thomasf989/M202A_Project/blob/main/ios/WalkingBaseline/README.md">iPhone build guide</a> covers Xcode setup and device signing. The repository includes both Core ML models, the registered lab scan, and its 603 signal readings. The simulator supports UI and unit tests. Live AR requires a physical iPhone in the scanned lab.</p>
