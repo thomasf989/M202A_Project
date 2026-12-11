@@ -12,7 +12,7 @@
 <header class="site-header"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="./">M202A <span>P14</span></a><a href="./#artifacts">Back to final report</a><a href="https://github.com/thomasf989/M202A_Project">GitHub ↗</a></nav></header>
 <main class="wrap section guide" id="guide">
   <h1>Reproduction guide</h1>
-  <p>Start with the <a href="https://github.com/thomasf989/M202A_Project">project repository</a> and the <a href="artifacts/evaluation-summary.csv">aggregate results CSV</a>. The public code supports a new replay using your own data or a public dataset. The group’s raw lab and Polycam captures, room bundle, and per-frame results are outside the public archive.</p>
+  <p>Start with the <a href="https://github.com/thomasf989/M202A_Project">project repository</a> and the <a href="artifacts/evaluation-summary.csv">aggregate results CSV</a>. The public code supports a new replay using your own data or a public dataset. The <a href="https://github.com/thomasf989/M202A_Project/tree/main/rooms">room data download guide</a> provides the recorded November 30 Go2 lab survey and 7-Scenes Fire example inputs. Repeating the full historical experiments also requires the other lab route, original Polycam captures, registered room bundle, and per-frame results.</p>
 
   <h2>RoomLocate Desktop</h2>
   <ol>
@@ -23,8 +23,9 @@
   </ol>
 
   <h2>Go2 capture and lab replay</h2>
+  <p>For offline inspection, download the November 30 recording from the <a href="https://github.com/thomasf989/M202A_Project/tree/main/rooms">room data guide</a>. It contains JPG photos and <code>samples.jsonl</code>. The recorded route contains 343 frames and 327 distinct Wi-Fi measurements after deduplicating by <code>telemetry.wifi.sensor_unix_s</code>. The observed RSSI range is −51 to −23 dBm at 2417 MHz.</p>
   <ol>
-    <li>Use the <a href="https://github.com/thomasf989/M202A_Project/tree/4c5af6f56af14a8651effce671e27c1ced9885d4/Go2_WiFi_Survey_Recorder">Go2 survey recorder and setup instructions</a> with a configured robot backend, camera, and Raspberry Pi. Record two routes through one room using the same access point and frequency. Verify that the log contains timestamped poses, camera frames, and signal readings.</li>
+    <li>Use the <a href="https://github.com/thomasf989/M202A_Project/tree/main/Go2_WiFi_Survey_Recorder">Go2 survey recorder and setup instructions</a> with a configured robot backend, camera, and Raspberry Pi. Record two routes through one room using the same access point and frequency. Verify that the log contains timestamped poses, camera frames, and signal readings.</li>
     <li>Register both routes to a shared metric map. Deduplicate the survey by radio measurement timestamp. Use the first route as a baseline and both routes for the comparison. Keep the same query images out of both reference databases and report accepted poses and their differences from the chosen pose reference.</li>
     <li>For the Wi-Fi comparison, hold out 30-second blocks with a 5-second buffer at each edge. Query both maps at the held-out positions. Report how many held-out readings each map can estimate. On positions with estimates from both, report the mean absolute difference from the recorded signal in dB.</li>
   </ol>
