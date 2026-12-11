@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to reproduce the P14 Wi-Fi mapping and photo localization evaluations.">
+  <title>Reproduction guide | UCLA M202A P14</title>
+  <link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+<a class="skip" href="#guide">Skip to guide</a>
+<header class="site-header"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="./">M202A <span>P14</span></a><a href="./#artifacts">Back to final report</a><a href="https://github.com/thomasf989/M202A_Project">GitHub ↗</a></nav></header>
+<main class="wrap section guide" id="guide">
+  <h1>Reproduction guide</h1>
+  <p>Start with the <a href="https://github.com/thomasf989/M202A_Project">project repository</a> and the <a href="artifacts/evaluation-summary.csv">aggregate results CSV</a>. The public code supports a new replay using your own data or a public dataset. The group’s raw lab and Polycam captures, room bundle, and per-frame results are outside the public archive.</p>
+
+  <h2>RoomLocate Desktop</h2>
+  <ol>
+    <li>On macOS, install Python 3.11 or 3.12 and run <code>bash RoomLocate_Desktop/Start_on_Mac.command</code> from the repository root. The first launch installs dependencies and caches the model weights. See the <a href="https://github.com/thomasf989/M202A_Project/blob/37645420a996367a3701cfcbfa7542dab7e32672/RoomLocate_Desktop/README.md">desktop README</a>.</li>
+    <li>Add a room with a metric GLB and posed reference images in the same coordinate frame. Keep query images separate from the reference set. The <a href="https://github.com/thomasf989/M202A_Project/blob/37645420a996367a3701cfcbfa7542dab7e32672/RoomLocate_Desktop/docs/SEVEN_SCENES.md">7-Scenes import guide</a> covers the public dataset, split files, calibration, coordinate transforms, and batch testing. The <a href="https://github.com/thomasf989/M202A_Project/blob/37645420a996367a3701cfcbfa7542dab7e32672/RoomLocate_Desktop/docs/POSE_OUTPUT.md">pose-output specification</a> explains the exported position and orientation.</li>
+    <li>In the batch evaluation panel, run the held-out queries with the same reference database and calibration for each configuration. Use a 10 cm translation threshold and a 5° orientation threshold. Count every query in the denominator. Record the number of returned poses separately.</li>
+    <li>For a timing comparison, use the same CPU, model weights, thread settings, and preloaded room. Measure per-photo wall time including decode and solve. The report’s version comparison used 11.5.7 and 11.6.1 with 88 Polycam references and 22 held-out photos on a Linux CPU. The public desktop checkout is 11.26.1. Repeating the historical numbers requires the two benchmark versions and original inputs.</li>
+  </ol>
+
+  <h2>Go2 capture and lab replay</h2>
+  <ol>
+    <li>Use the <a href="https://github.com/thomasf989/M202A_Project/tree/4c5af6f56af14a8651effce671e27c1ced9885d4/Go2_WiFi_Survey_Recorder">Go2 survey recorder and setup instructions</a> with a configured robot backend, camera, and Raspberry Pi. Record two routes through one room using the same access point and frequency. Verify that the log contains timestamped poses, camera frames, and signal readings.</li>
+    <li>Register both routes to a shared metric map. Deduplicate the survey by radio measurement timestamp. Use the first route as a baseline and both routes for the comparison. Keep the same query images out of both reference databases and report accepted poses and their differences from the chosen pose reference.</li>
+    <li>For the Wi-Fi comparison, hold out 30-second blocks with a 5-second buffer at each edge. Query both maps at the held-out positions. Report how many held-out readings each map can estimate. On positions with estimates from both, report the mean absolute difference from the recorded signal in dB.</li>
+  </ol>
+
+  <h2>iPhone baseline and final demo</h2>
+  <p>The <a href="https://github.com/thomasf989/M202A_Project/blob/bb6228d48c969f91847270a87cfc11b0a6ced1cb/ios/WalkingBaseline/README.md">public iPhone baseline</a> includes Xcode setup, offline room packaging, survey import, and device testing. The final lab demo used a later local build with learned Core ML features and a richer scan and heatmap. The baseline documents the same survey and alignment workflow. Recreating the exact final demo requires the team’s later build and registered lab data.</p>
+  <p>With a prepared room and survey, use a physical ARKit-capable iPhone. Stand in the scanned room, select it, tap <strong>Locate me</strong>, and walk and turn after the pose is accepted. Tap a mapped surface to inspect its estimated signal. For quantitative validation, use independently marked positions and headings and repeated measurements at the same desks.</p>
+</main>
+<footer><div class="wrap footer"><strong>UCLA ECE M202A · Project P14</strong><a href="./">Final report ↗</a></div></footer>
+</body>
+</html>

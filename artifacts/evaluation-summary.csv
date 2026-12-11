@@ -1,0 +1,25 @@
+experiment,condition,metric,value,unit,denominator,reference
+desktop_polycam,11.5.7,median_query_wall_time,19.707534347499973,s,22,Linux CPU
+desktop_polycam,11.6.1,median_query_wall_time,2.2931181175000575,s,22,Linux CPU
+desktop_polycam,11.5.7,p90_query_wall_time,21.407957844700057,s,22,Linux CPU
+desktop_polycam,11.6.1,p90_query_wall_time,11.794863785899908,s,22,Linux CPU
+desktop_polycam,11.5.7,poses_returned,18,photos,22,exported Polycam poses
+desktop_polycam,11.6.1,poses_returned,18,photos,22,exported Polycam poses
+desktop_polycam,11.5.7,poses_within_10_cm_and_5_deg,13,photos,22,exported Polycam poses
+desktop_polycam,11.6.1,poses_within_10_cm_and_5_deg,16,photos,22,exported Polycam poses
+checkpoint_mac,7-Scenes Office,poses_returned,96,photos,100,Microsoft 7-Scenes poses
+checkpoint_mac,7-Scenes Office,poses_within_10_cm_and_5_deg,81,photos,100,Microsoft 7-Scenes poses
+checkpoint_mac,7-Scenes Pumpkin,poses_returned,41,photos,50,Microsoft 7-Scenes poses
+checkpoint_mac,7-Scenes Pumpkin,poses_within_10_cm_and_5_deg,22,photos,50,Microsoft 7-Scenes poses
+physical_lab_late_route,2417 MHz,logged_frames,343,frames,,Go2 recorder
+physical_lab_late_route,2417 MHz,distinct_signal_readings,327,readings,,Raspberry Pi RSSI timestamps
+physical_lab_late_route,2417 MHz,minimum_signal,-51,dBm,327,Raspberry Pi
+physical_lab_late_route,2417 MHz,maximum_signal,-23,dBm,327,Raspberry Pi
+lab_pose_replay,first route,accepted_poses,6,photos,16,held-out Go2 photos
+lab_pose_replay,combined routes,accepted_poses,9,photos,16,held-out Go2 photos
+lab_pose_replay,first route,median_accepted_position_discrepancy,0.12905986988401108,m,6,robot odometry
+lab_pose_replay,combined routes,median_accepted_position_discrepancy,0.14614059205003477,m,9,robot odometry
+lab_wifi_replay,first route,readings_with_estimates,567,readings,603,blocked holdout
+lab_wifi_replay,combined routes,readings_with_estimates,595,readings,603,blocked holdout
+lab_wifi_replay,first route,shared_coverage_mean_absolute_error,3.8144497093540517,dB,567,held-out Raspberry Pi readings
+lab_wifi_replay,combined routes,shared_coverage_mean_absolute_error,3.795674736350115,dB,567,held-out Raspberry Pi readings
