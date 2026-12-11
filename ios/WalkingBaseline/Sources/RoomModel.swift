@@ -53,11 +53,48 @@ struct RoomModel: Decodable {
               r.triangles.count <= 1_000_000, r.triangles.allSatisfy({$0.count == 3 && $0.allSatisfy({r.vertices.indices.contains($0)})}) else { throw RoomError.invalidRoom }
         return r
     }
+    static let voxelRadius: Float = 0.035
+    var scanIndices: StrideTo<Int> {
+        stride(from:0,to:vertices.count,by:max(1,(vertices.count+49_999)/50_000))
+    }
+
+    func scanHit(origin: SIMD3<Float>, direction: SIMD3<Float>) -> SIMD3<Float>? {
+        guard triangles.isEmpty else { return hit(origin:origin,direction:direction) }
+        var best: Float = 30
+        for index in scanIndices {
+            let v=vertices[index]
+            var near: Float = 0
+            var far = best
+            for axis in 0..<3 {
+                let d=direction[axis], delta=v[axis]-origin[axis]
+                if abs(d)<1e-6 {
+                    if abs(delta)>Self.voxelRadius { far = -1; break }
+                } else {
+                    let a=(delta-Self.voxelRadius)/d, b=(delta+Self.voxelRadius)/d
+                    near=max(near,min(a,b)); far=min(far,max(a,b))
+                    if near>far { break }
+                }
+            }
+            if near>=0.05 && near<=far { best=near }
+        }
+        return best<30 ? origin+best*direction : nil
+    }
     // Nearest double-sided triangle hit, in the GLB map frame. No arbitrary depth plane.
     func hit(origin: SIMD3<Float>, direction: SIMD3<Float>) -> SIMD3<Float>? {
         let p = points
         var nearest: Float = 30
         var found = false
+        if triangles.isEmpty {
+            // Go2 observations occupy 10 cm lidar cells. Pick the nearest observed cell along the ray.
+            for point in p {
+                let delta = point - origin
+                let depth = simd_dot(delta, direction)
+                if depth > 0.05 && depth < nearest && simd_length_squared(delta - depth*direction) < 0.075*0.075 {
+                    nearest = depth
+                    found = true
+                }
+            }
+        }
         for t in triangles {
             let a=p[t[0]], e1=p[t[1]]-a, e2=p[t[2]]-a
             let h=simd_cross(direction,e2), det=simd_dot(e1,h)

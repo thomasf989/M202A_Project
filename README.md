@@ -1,5 +1,7 @@
 # M202A RGB-only indoor visual localization
 
+To build the final iPhone demo with the lab scan and Core ML models, see the [Room Wi-Fi Explorer setup guide](ios/WalkingBaseline/README.md).
+
 This repository localizes a new iPhone RGB image inside a previously scanned 3D environment. The current version combines a **MeshLoc-style visual-localization pipeline** with a **high-coverage synthetic reference generator** designed for random indoor phone viewpoints.
 
 ## Core idea

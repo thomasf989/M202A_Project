@@ -1,4 +1,8 @@
-# Validation — November 19, 2026
+# iPhone validation notes
+
+The [final report](https://thomasf989.github.io/M202A_Project/#results) covers the later Go2 lab demo and evaluation. The November 19 notes below document the earlier Jeffrey's room baseline.
+
+## November 19, 2026 baseline
 
 ## Scope
 
@@ -7,7 +11,7 @@ baseline preserved in its original checkout. Data source is the user's current
 Desktop `杰佛瑞的Room` folder. No raw scan, photo, database, or binary framework is
 committed to Git. No changes are made to main.
 
-## Completed checks
+### Completed checks
 
 - Unsigned physical-iPhone build with Xcode 27.2 and OpenCV 5.1.0: passed.
 - Simulator build and UI launch: passed; the bundled room and no-survey state displayed.
@@ -26,7 +30,7 @@ photo evaluation, or an estimate of walking drift. Native matching uses exact
 BF reciprocal matching instead of the Python FLANN approximation. On-phone timing
 and accuracy must be measured separately. The full MeshLoc pipeline was not ported.
 
-## Still required
+### Still required
 
 - XCTest simulator execution: the runner stalled after compilation; do not count
   the XCTest suite as passed. The separate core executable checks above did run.

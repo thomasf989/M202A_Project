@@ -14,7 +14,11 @@ enum RoomLibrary {
     static func choices() -> [RoomChoice] {
         var result: [RoomChoice]=[]
         var folders=(try? FileManager.default.contentsOfDirectory(at:root,includingPropertiesForKeys:nil)) ?? []
-        if let bundled=Bundle.main.url(forResource:"Room",withExtension:nil) {folders.insert(bundled,at:0)}
+        if let bundled=Bundle.main.url(forResource:"Room",withExtension:nil) {
+            folders.insert(bundled,at:0)
+            let extra = bundled.appendingPathComponent("Additional")
+            folders += (try? FileManager.default.contentsOfDirectory(at:extra,includingPropertiesForKeys:nil)) ?? []
+        }
         for folder in folders {
             if let data=try? Data(contentsOf:folder.appendingPathComponent("summary.json")),
                let room=try? JSONDecoder().decode(Summary.self,from:data), !result.contains(where:{$0.id==room.mapID}) {
