@@ -80,7 +80,8 @@ figcaption { margin-top: .5rem; color: var(--muted); font-size: .91rem; }
   border-radius: .8rem;
 }
 .demo-feature { grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr); background: #e6f1ea; }
-.demo-robot { grid-template-columns: minmax(0, 1fr) minmax(0, .45fr); background: var(--panel); margin-top: 1rem; }
+.demo-robot { grid-template-columns: minmax(0, 1fr) minmax(0, .45fr); background: var(--panel); }
+.demos > article + article { margin-top: 1rem; }
 .demo-feature figure, .demo-robot figure { width: 100%; max-width: 365px; justify-self: center; }
 .demo-robot figure { max-width: 215px; }
 .demo-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: var(--ink); border-radius: .6rem; }

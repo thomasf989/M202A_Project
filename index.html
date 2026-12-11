@@ -6,7 +6,7 @@
   <meta name="description" content="UCLA ECE M202A Project P14 final report. Robot Wi-Fi surveys, single-photo localization, and offline iPhone exploration.">
   <meta name="theme-color" content="#102c30">
   <title>Visual Localization for Indoor Wi-Fi Mapping | UCLA M202A P14</title>
-  <link rel="stylesheet" href="assets/report.css?v=localization-details">
+  <link rel="stylesheet" href="assets/report.css?v=demo-order">
 </head>
 <body>
 <a class="skip" href="#report">Skip to report</a>
@@ -14,7 +14,7 @@
   <nav class="wrap" aria-label="Main navigation">
     <a class="brand" href="./">M202A <span>P14</span></a>
     <div class="links">
-      <a href="#iphone-demo">Demos</a>
+      <a href="#go2-demo">Demos</a>
       <a href="#approach">Approach</a>
       <a href="#results">Results</a>
       <a href="#team">Team</a>
@@ -50,7 +50,7 @@
     <h2>Presentation archive</h2>
     <div class="two">
       <div class="download"><div><strong>Final presentation</strong><small>December 2026 · archived December 11</small></div><a href="slides/final-presentation.pdf" aria-label="Download final presentation PDF">PDF</a><a href="slides/final-presentation.pptx" aria-label="Download final presentation PPTX">PPTX</a></div>
-      <div class="download"><div><strong>November checkpoint</strong><small>Midterm · November 12, 2026</small></div><a href="slides/midterm-checkpoint.pdf" aria-label="Download midterm checkpoint PDF">PDF</a><a href="slides/midterm-checkpoint.pptx" aria-label="Download midterm checkpoint PPTX">PPTX</a></div>
+      <div class="download"><div><strong>Midterm checkpoint</strong><small>November 12, 2026</small></div><a href="slides/midterm-checkpoint.pdf" aria-label="Download midterm checkpoint PDF">PDF</a><a href="slides/midterm-checkpoint.pptx" aria-label="Download midterm checkpoint PPTX">PPTX</a></div>
     </div>
     <p><a href="milestones/proposal.html">Original proposal · October 13, 2026</a></p>
   </section>
@@ -114,6 +114,20 @@
   </section>
 
   <section class="wrap section demos" aria-label="Project demonstrations">
+    <article class="demo-robot" id="go2-demo" aria-labelledby="go2-demo-title">
+      <div class="demo-copy">
+        <h2 id="go2-demo-title">Go2 lab survey</h2>
+        <p>Watch the Go2 travel between desks as the survey recorder logs its pose, camera frames, and Wi-Fi readings. Those readings supply the signal estimates shown on the iPhone.</p>
+      </div>
+      <figure>
+        <video class="demo-video" controls playsinline preload="none" width="540" height="960" poster="assets/demos/go2-demo.jpg" aria-labelledby="go2-demo-title">
+          <source src="assets/demos/go2-demo.mp4" type="video/mp4">
+          <a href="assets/demos/go2-demo.mp4">Open the Go2 survey video</a>
+        </video>
+        <figcaption>Physical Go2 survey in the lab</figcaption>
+      </figure>
+    </article>
+
     <article class="demo-feature" id="iphone-demo" aria-labelledby="iphone-demo-title">
       <figure>
         <video class="demo-video" controls playsinline preload="none" width="720" height="1280" poster="assets/demos/iphone-heatmap.jpg" aria-labelledby="iphone-demo-title">
@@ -131,20 +145,6 @@
           <div><dt>Switch views</dt><dd>The app switches from the live camera to the scanned 3D map of the same room.</dd></div>
         </dl>
       </div>
-    </article>
-
-    <article class="demo-robot" id="go2-demo" aria-labelledby="go2-demo-title">
-      <div class="demo-copy">
-        <h2 id="go2-demo-title">Go2 lab survey</h2>
-        <p>Watch the Go2 travel between desks as the survey recorder logs its pose, camera frames, and Wi-Fi readings. Those readings supply the signal estimates shown on the iPhone.</p>
-      </div>
-      <figure>
-        <video class="demo-video" controls playsinline preload="none" width="540" height="960" poster="assets/demos/go2-demo.jpg" aria-labelledby="go2-demo-title">
-          <source src="assets/demos/go2-demo.mp4" type="video/mp4">
-          <a href="assets/demos/go2-demo.mp4">Open the Go2 survey video</a>
-        </video>
-        <figcaption>Physical Go2 survey in the lab</figcaption>
-      </figure>
     </article>
   </section>
 
