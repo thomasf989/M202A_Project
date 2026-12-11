@@ -6,7 +6,7 @@
   <meta name="description" content="UCLA ECE M202A Project P14 final report. Robot Wi-Fi surveys, single-photo localization, and offline iPhone exploration.">
   <meta name="theme-color" content="#102c30">
   <title>Visual Localization for Indoor Wi-Fi Mapping | UCLA M202A P14</title>
-  <link rel="stylesheet" href="assets/report.css">
+  <link rel="stylesheet" href="assets/report.css?v=demo-photos">
 </head>
 <body>
 <a class="skip" href="#report">Skip to report</a>
@@ -28,15 +28,21 @@
     <div class="wrap hero-grid">
       <div>
         <p class="kicker">Final report · UCLA ECE M202A · Fall 2026</p>
-        <h1 id="title">Visual Localization for Indoor Wi-Fi Mapping</h1>
+        <h1 id="title">Visual Localization for Indoor <span class="hero-title-term">Wi-Fi</span> Mapping</h1>
         <p class="summary">A Go2 robot surveys Wi-Fi in a room. An iPhone uses a photo to find its place in the scan, then lets you walk through the signal map and tap a spot to see its estimated signal strength.</p>
         <p class="names">Thomas Fang · Jeffrey Lu · Yirui Wang</p>
         <div class="actions"><a class="button" href="#iphone-demo">Watch the iPhone demo</a><a class="text-link" href="#results">Read the results →</a></div>
       </div>
-      <figure class="hero-photo">
-        <img src="assets/demos/iphone-demo.jpg" alt="Room Wi-Fi Explorer camera view overlaid with a green floor heatmap and an estimated signal reading" width="680" height="966">
-        <figcaption>Room Wi-Fi Explorer on iPhone</figcaption>
-      </figure>
+      <div class="hero-photos" role="group" aria-label="Project demos">
+        <a class="hero-photo" href="#go2-demo" aria-labelledby="hero-go2-label">
+          <img src="assets/go2-lab.jpg" alt="Unitree Go2 carrying survey equipment down an aisle between lab desks" width="1080" height="1920">
+          <span id="hero-go2-label">Go2 lab survey <span aria-hidden="true">↘</span></span>
+        </a>
+        <a class="hero-photo" href="#iphone-demo" aria-labelledby="hero-iphone-label">
+          <img src="assets/demos/iphone-heatmap.jpg" alt="Room Wi-Fi Explorer showing a green and amber floor heatmap and a signal estimate of −31 dBm" width="680" height="966">
+          <span id="hero-iphone-label">Room Wi-Fi Explorer <span aria-hidden="true">↘</span></span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -81,7 +87,7 @@
   <section class="wrap section demos" aria-label="Project demonstrations">
     <article class="demo-feature" id="iphone-demo" aria-labelledby="iphone-demo-title">
       <figure>
-        <video class="demo-video" controls playsinline preload="none" width="720" height="1280" poster="assets/demos/iphone-demo.jpg" aria-labelledby="iphone-demo-title">
+        <video class="demo-video" controls playsinline preload="none" width="720" height="1280" poster="assets/demos/iphone-heatmap.jpg" aria-labelledby="iphone-demo-title">
           <source src="assets/demos/iphone-demo.mp4" type="video/mp4">
           <a href="assets/demos/iphone-demo.mp4">Open the iPhone demo video</a>
         </video>
