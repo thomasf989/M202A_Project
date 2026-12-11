@@ -6,7 +6,7 @@
   <meta name="description" content="UCLA ECE M202A Project P14 final report. Robot Wi-Fi surveys, single-photo localization, and offline iPhone exploration.">
   <meta name="theme-color" content="#102c30">
   <title>Visual Localization for Indoor Wi-Fi Mapping | UCLA M202A P14</title>
-  <link rel="stylesheet" href="assets/report.css?v=reproduction-guide">
+  <link rel="stylesheet" href="assets/report.css?v=localization-details">
 </head>
 <body>
 <a class="skip" href="#report">Skip to report</a>
@@ -46,6 +46,15 @@
     </div>
   </section>
 
+  <section class="wrap archive-section" id="presentations">
+    <h2>Presentation archive</h2>
+    <div class="two">
+      <div class="download"><div><strong>Final presentation</strong><small>December 2026 · archived December 11</small></div><a href="slides/final-presentation.pdf" aria-label="Download final presentation PDF">PDF</a><a href="slides/final-presentation.pptx" aria-label="Download final presentation PPTX">PPTX</a></div>
+      <div class="download"><div><strong>Midterm checkpoint</strong><small>November 12, 2026</small></div><a href="slides/midterm-checkpoint.pdf" aria-label="Download midterm checkpoint PDF">PDF</a><a href="slides/midterm-checkpoint.pptx" aria-label="Download midterm checkpoint PPTX">PPTX</a></div>
+    </div>
+    <p><a href="milestones/proposal.html">Original proposal · October 13, 2026</a></p>
+  </section>
+
   <section class="wrap section split" id="problem">
     <h2>Choosing a spot with better Wi-Fi</h2>
     <div class="prose">
@@ -76,6 +85,32 @@
         <p>We query up to eight neighbors within the survey radius and weight nearby readings more heavily. Locations outside survey coverage stay blank. Interpolation estimates historical signal strength for one access point. Wall effects and throughput require separate measurements or models. Room preparation runs separately from offline use.</p>
       </article>
     </div>
+  </section>
+
+  <section class="wrap section" id="visual-localization">
+    <details class="panel localization-details">
+      <summary><h2>How visual localization works</h2></summary>
+      <div class="localization-content">
+        <article class="localization-step">
+          <h3>Build the reference map once per room</h3>
+          <figure class="localization-figure">
+            <img src="assets/reference-triangulation.png" alt="Two reference images mark the same door corner. A top-down diagram shows two known cameras and their lines of sight meeting at the corner." width="1290" height="320" loading="lazy">
+          </figure>
+          <p>Before locating a new photo, we need to know where recognizable details are in the room. We start with reference photos whose camera positions and orientations are already known. <strong>ALIKED</strong> detects distinctive keypoints in each image, and <strong>LightGlue</strong> matches keypoints that correspond to the same physical point across different photos.</p>
+          <p>Consider the door corner in the diagram. One reference photo gives us a line of sight from its camera to the corner, which could lie anywhere along that ray. A second reference photo provides another ray from a different known camera pose. Combining the two views gives us an estimate of the corner's 3D position. This is <strong>triangulation</strong>. Repeating it for matched features across the reference photos builds a map of 3D landmarks that we can reuse for future queries.</p>
+        </article>
+        <article class="localization-step">
+          <h3>Estimate the pose of one new photo</h3>
+          <figure class="localization-figure">
+            <img src="assets/query-pose.png" alt="Colored features on a new photo match mapped 3D landmarks. A diagram shows estimated camera position and facing direction relative to those landmarks." width="1290" height="345" loading="lazy">
+          </figure>
+          <p>For a photo taken from an unknown position, the program first retrieves reference images likely to show the same part of the room. It detects keypoints with <strong>ALIKED</strong> and matches them with <strong>LightGlue</strong>. The matched reference landmarks have known 3D coordinates, giving us correspondences between 2D image locations and 3D points in the room.</p>
+          <p>Where would the camera need to be, and which direction would it need to face, for those 3D landmarks to appear at their observed image locations? <strong>PnP</strong> estimates that camera pose. Think of this as moving and turning a virtual camera until the known 3D landmarks line up with the details in the new photo. Several landmarks together constrain both position and orientation.</p>
+          <p>Some matches may be incorrect, especially in similar-looking parts of the room. <strong>RANSAC</strong> repeatedly selects a small subset of matches, estimates a candidate pose, and checks how many of the remaining matches agree with it. A pose suggested by an incorrect match is unlikely to align with many other landmarks. This process helps the system choose a pose supported by consistent matches.</p>
+        </article>
+        <p class="localization-source"><a href="slides/final-presentation.pdf#page=8">View the localization illustrations in the final presentation (PDF)</a>.</p>
+      </div>
+    </details>
   </section>
 
   <section class="wrap section demos" aria-label="Project demonstrations">
@@ -182,7 +217,7 @@
   </section>
 
   <section class="wrap section" id="artifacts">
-    <h2>Slides, source, and reproduction</h2>
+    <h2>Source and reproduction</h2>
     <article class="panel reproduction-entry">
       <div>
         <h3>Reproduction guide</h3>
@@ -190,19 +225,11 @@
       </div>
       <a class="button" href="reproduction.html">Open reproduction guide <span aria-hidden="true">→</span></a>
     </article>
-    <div class="two">
-      <article class="panel">
-        <h3>Presentation archive</h3>
-        <div class="download"><div><strong>Final presentation</strong><small>December 2026 · archived December 11</small></div><a href="slides/final-presentation.pdf" aria-label="Download final presentation PDF">PDF</a><a href="slides/final-presentation.pptx" aria-label="Download final presentation PPTX">PPTX</a></div>
-        <div class="download"><div><strong>Midterm checkpoint</strong><small>November 12, 2026</small></div><a href="slides/midterm-checkpoint.pdf" aria-label="Download midterm checkpoint PDF">PDF</a><a href="slides/midterm-checkpoint.pptx" aria-label="Download midterm checkpoint PPTX">PPTX</a></div>
-        <p><a href="milestones/proposal.html">Original proposal · October 13, 2026</a></p>
-      </article>
-      <article class="panel">
-        <h3>Project repository</h3>
-        <p><a href="https://github.com/thomasf989/M202A_Project">Browse the repository</a> or <a href="https://github.com/thomasf989/M202A_Project/blob/37645420a996367a3701cfcbfa7542dab7e32672/RoomLocate_Desktop/README.md">set up RoomLocate Desktop</a>.</p>
-        <p><a href="artifacts/evaluation-summary.csv">Evaluation summary (CSV)</a> · <a href="#iphone-demo">iPhone demo</a> · <a href="#go2-demo">Go2 demo</a></p>
-      </article>
-    </div>
+    <article class="panel">
+      <h3>Project repository</h3>
+      <p><a href="https://github.com/thomasf989/M202A_Project">Browse the repository</a> or <a href="https://github.com/thomasf989/M202A_Project/blob/37645420a996367a3701cfcbfa7542dab7e32672/RoomLocate_Desktop/README.md">set up RoomLocate Desktop</a>.</p>
+      <p><a href="artifacts/evaluation-summary.csv">Evaluation summary (CSV)</a> · <a href="#iphone-demo">iPhone demo</a> · <a href="#go2-demo">Go2 demo</a></p>
+    </article>
   </section>
 
   <section class="wrap section split" id="references">

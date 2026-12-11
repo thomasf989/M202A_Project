@@ -141,3 +141,24 @@ pre { overflow-x: auto; background: #e6f1ea; border-radius: .5rem; padding: 1rem
   .download { gap: .35rem; }
   .download a { padding-inline: .35rem; }
 }
+
+/* Presentation links and collapsible localization explanation. */
+.archive-section { padding-block: clamp(1.2rem, 3vw, 2rem); border-bottom: 1px solid var(--line); }
+.archive-section h2 { font-family: var(--sans); font-size: 1.5rem; font-weight: 700; margin-bottom: .4rem; }
+.archive-section .two { gap: 0 clamp(1rem, 4vw, 2.5rem); }
+.archive-section > p { margin-top: .85rem; font-size: .9rem; }
+.localization-details { padding: clamp(1rem, 3vw, 2rem); }
+.localization-details > summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; list-style: none; cursor: pointer; border-radius: .25rem; }
+.localization-details > summary::-webkit-details-marker { display: none; }
+.localization-details > summary h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.1rem); }
+.localization-details > summary::after { content: "+"; display: grid; flex: 0 0 2.5rem; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 50%; background: #e6f1ea; color: var(--sea); font: 500 1.6rem/1 var(--sans); }
+.localization-details[open] > summary::after { content: "−"; }
+.localization-details > summary:hover h2 { color: var(--sea); }
+.localization-details > summary:focus-visible { outline: 3px solid #db793b; outline-offset: 5px; }
+.localization-content { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.localization-step + .localization-step { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.7rem; }
+.localization-step h3 { font-size: clamp(1.3rem, 2.5vw, 1.65rem); }
+.localization-step p { max-width: 90ch; }
+.localization-figure { margin: 1rem 0 1.2rem; border: 1px solid var(--line); border-radius: .5rem; background: #f4f7f6; overflow-x: auto; }
+.localization-figure img { width: 100%; height: auto; min-width: 540px; }
+.localization-source { margin-top: 1.5rem; font-size: .9rem; }
