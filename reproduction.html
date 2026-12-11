@@ -30,8 +30,8 @@
     <li>For the Wi-Fi comparison, hold out 30-second blocks with a 5-second buffer at each edge. Query both maps at the held-out positions. Report how many held-out readings each map can estimate. On positions with estimates from both, report the mean absolute difference from the recorded signal in dB.</li>
   </ol>
 
-  <h2>iPhone baseline and final demo</h2>
-  <p>The <a href="https://github.com/thomasf989/M202A_Project/blob/bb6228d48c969f91847270a87cfc11b0a6ced1cb/ios/WalkingBaseline/README.md">public iPhone baseline</a> includes Xcode setup, offline room packaging, survey import, and device testing. The final lab demo used a later local build with learned Core ML features and a richer scan and heatmap. The baseline documents the same survey and alignment workflow. Recreating the exact final demo requires the team’s later build and registered lab data.</p>
+  <h2>Build the final iPhone demo</h2>
+  <p>The <a href="https://github.com/thomasf989/M202A_Project/blob/main/ios/WalkingBaseline/README.md">iPhone build guide</a> covers Xcode setup and device signing. The repository includes both Core ML models, the registered lab scan, and its 603 signal readings. The simulator supports UI and unit tests. Live AR requires a physical iPhone in the scanned lab.</p>
   <p>With a prepared room and survey, use a physical ARKit-capable iPhone. Stand in the scanned room, select it, tap <strong>Locate me</strong>, and walk and turn after the pose is accepted. Tap a mapped surface to inspect its estimated signal. For quantitative validation, use independently marked positions and headings and repeated measurements at the same desks.</p>
 </main>
 <footer><div class="wrap footer"><strong>UCLA ECE M202A · Project P14</strong><a href="./">Final report ↗</a></div></footer>

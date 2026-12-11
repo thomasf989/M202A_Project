@@ -1,0 +1,246 @@
+{
+  "versions": [
+    "desktop.11.5.7",
+    "desktop.11.6.1"
+  ],
+  "environment": {
+    "os": "Linux",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "torch_cpu_threads": 2,
+    "opencv_threads": 2,
+    "query_depth_enabled": false
+  },
+  "workload": {
+    "reference_photos": 88,
+    "held_out_photos": 22,
+    "scoring": "Position <= 0.10 m and rotation <= 5 degrees against exported Polycam poses. Pose labels read after solve.",
+    "timing": "Wall time per photo after the room is ready. Includes query decode and solve. Single also includes output preparation and auto focal refinement.",
+    "reference_db_sha256": "9e41ce8f930824d1a8447dd097766d96dec8f8a3a473b12dc5205924e3696750",
+    "model_sha256": {
+      "aliked-n16.pth": "5be8704840ed662d9d8c561bf7279c222092674e7eb05fd0feab94899e9d82f2",
+      "aliked_lightglue_v0-1_arxiv.pth": "d975e965b105311a6143194852297dff4f02aea5cc2e10cecfed966ca0e22503"
+    }
+  },
+  "queries": [
+    {
+      "query": 1,
+      "seconds_before": 21.005354583999974,
+      "seconds_after": 2.064825337000002,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": true,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    },
+    {
+      "query": 2,
+      "seconds_before": 21.26741948400013,
+      "seconds_after": 1.9856254890000855,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": true,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    },
+    {
+      "query": 3,
+      "seconds_before": 21.855767072000162,
+      "seconds_after": 2.1189977000001363,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": true,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    },
+    {
+      "query": 4,
+      "seconds_before": 21.09200860299984,
+      "seconds_after": 11.841940913999906,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": true,
+      "passed_after": true,
+      "search_stage": "expanded_search"
+    },
+    {
+      "query": 5,
+      "seconds_before": 21.314648973999965,
+      "seconds_after": 12.33706658899996,
+      "localized_before": false,
+      "localized_after": false,
+      "passed_before": false,
+      "passed_after": false,
+      "search_stage": "expanded_search"
+    },
+    {
+      "query": 6,
+      "seconds_before": 21.41832549700007,
+      "seconds_after": 10.861597869999969,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": false,
+      "passed_after": false,
+      "search_stage": "expanded_search"
+    },
+    {
+      "query": 7,
+      "seconds_before": 19.982858418999967,
+      "seconds_after": 1.9409804879999228,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": false,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    },
+    {
+      "query": 8,
+      "seconds_before": 19.432210275999978,
+      "seconds_after": 1.6436343089999355,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": false,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    },
+    {
+      "query": 9,
+      "seconds_before": 19.413797927999894,
+      "seconds_after": 1.6146281670000917,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": false,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    },
+    {
+      "query": 10,
+      "seconds_before": 18.858885486999952,
+      "seconds_after": 1.567789348999895,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": true,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    },
+    {
+      "query": 11,
+      "seconds_before": 16.859278121999978,
+      "seconds_after": 1.2771980729999086,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": true,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    },
+    {
+      "query": 12,
+      "seconds_before": 20.67542924999998,
+      "seconds_after": 2.4672385349999786,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": true,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    },
+    {
+      "query": 13,
+      "seconds_before": 21.644788730999835,
+      "seconds_after": 2.6545177800001056,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": true,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    },
+    {
+      "query": 14,
+      "seconds_before": 21.074568258,
+      "seconds_after": 2.5126038900000367,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": true,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    },
+    {
+      "query": 15,
+      "seconds_before": 18.80635492400006,
+      "seconds_after": 1.9760439029998906,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": true,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    },
+    {
+      "query": 16,
+      "seconds_before": 17.58438732400009,
+      "seconds_after": 14.07342113300001,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": true,
+      "passed_after": true,
+      "search_stage": "expanded_search"
+    },
+    {
+      "query": 17,
+      "seconds_before": 18.960695356000087,
+      "seconds_after": 11.371169632999909,
+      "localized_before": false,
+      "localized_after": false,
+      "passed_before": false,
+      "passed_after": false,
+      "search_stage": "expanded_search"
+    },
+    {
+      "query": 18,
+      "seconds_before": 17.309692119000147,
+      "seconds_after": 11.219658005000156,
+      "localized_before": false,
+      "localized_after": false,
+      "passed_before": false,
+      "passed_after": false,
+      "search_stage": "expanded_search"
+    },
+    {
+      "query": 19,
+      "seconds_before": 14.406293310000137,
+      "seconds_after": 9.868606066999973,
+      "localized_before": false,
+      "localized_after": false,
+      "passed_before": false,
+      "passed_after": false,
+      "search_stage": "expanded_search"
+    },
+    {
+      "query": 20,
+      "seconds_before": 16.18828012300014,
+      "seconds_after": 11.097737883000036,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": false,
+      "passed_after": false,
+      "search_stage": "expanded_search"
+    },
+    {
+      "query": 21,
+      "seconds_before": 19.149959240000044,
+      "seconds_after": 1.357625576999908,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": true,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    },
+    {
+      "query": 22,
+      "seconds_before": 20.403901132999863,
+      "seconds_after": 1.5754181939998944,
+      "localized_before": true,
+      "localized_after": true,
+      "passed_before": true,
+      "passed_after": true,
+      "search_stage": "indexed_fast"
+    }
+  ]
+}

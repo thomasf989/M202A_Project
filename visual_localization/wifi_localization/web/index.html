@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Room Photo Localization · Room Locate</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/plotly.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="header"><div class="brand"><span class="brand-icon" aria-hidden="true">⌖</span><div>ROOM LOCATE<small>ROOM PHOTO LOCALIZATION</small></div></div><div class="local-tag"><span></span>Processed locally · Photos are not uploaded to the cloud</div></header>
+  <main>
+    <div class="intro"><div><p class="eyebrow">VISUAL LOCALIZATION</p><h1>Place your photo back in the room.</h1><p class="subtitle">Choose a room photo to find the camera position and orientation in the 3D model.</p></div><div class="room-status"><span class="status-dot" id="statusDot"></span><div><b id="roomStatus">Preparing room</b><small id="roomDetail">A reference library is created automatically on first use</small></div></div></div>
+    <section class="room-toolbar" id="roomToolbar" hidden aria-label="Room management">
+      <div class="room-picker"><label for="roomSelect">Current room</label><select id="roomSelect" aria-label="Select room"><option value="">No rooms yet</option></select></div>
+      <p>Upload once and save the reference library. Then switch rooms directly.</p>
+      <button id="addRoom" class="add-room-button" type="button"><span aria-hidden="true">＋</span> Add Room</button>
+    </section>
+    <div class="workspace">
+      <aside class="sidebar">
+        <section class="card input-card">
+          <div class="section-title"><span class="step">01</span><h2>Add a Photo</h2><span class="filetypes">JPG / PNG / HEIC</span></div>
+          <input id="photoInput" type="file" accept="image/jpeg,image/png,image/heic,image/heif,.heic,.heif" hidden>
+          <button id="dropzone" class="dropzone" type="button" aria-label="Select or drop a room photo">
+            <div id="dropPrompt"><svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true"><rect x="5" y="11" width="32" height="25" rx="5" stroke="currentColor" stroke-width="1.5"/><path d="M13 11l3-5h10l3 5" stroke="currentColor" stroke-width="1.5"/><circle cx="21" cy="23" r="7" stroke="currentColor" stroke-width="1.5"/></svg><strong>Click to select or drop a photo</strong><small>Clear details such as furniture, doors, and windows make localization easier</small></div>
+            <img id="photoPreview" alt="Selected room photo" hidden>
+            <span id="changePhoto" class="change-photo" hidden>Change Photo</span>
+          </button>
+          <div class="file-row"><span id="filename">No photo selected</span><span id="fileSize"></span></div>
+          <details class="camera-settings" id="cameraSettings"><summary>Camera Parameters <span id="cameraModeLabel">Automatic estimation</span></summary>
+            <label class="setting-label" for="cameraMode">Use for localization</label>
+            <select id="cameraMode"><option value="auto">Read / estimate focal length automatically</option><option value="dataset" id="datasetOption" disabled>7-Scenes dataset parameters (approximate)</option><option value="saved" id="savedOption" disabled>Saved calibration parameters</option></select>
+            <p id="cameraHelp">Focal-length information in the photo is used when available. Automatic-mode parameters are estimates; importing calibration parameters can improve reliability.</p>
+            <input id="calibrationInput" type="file" accept=".json,application/json" hidden>
+            <button id="importCalibration" type="button" class="text-button">Import Camera Parameters JSON ↗</button>
+            <small id="calibrationStatus" class="calibration-status"></small>
+            <label class="setting-label" for="solverMode">Localization Algorithm</label>
+            <select id="solverMode">
+              <option value="meshloc" selected>MeshLoc robust (recommended: synthetic reference library)</option>
+              <option value="meshloc-paper">MeshLoc paper baseline (no fallback)</option>
+              <option value="auto">Auto (allows legacy-algorithm fallback if MeshLoc fails)</option>
+              <option value="legacy">Legacy only (legacy-algorithm comparison)</option>
+            </select>
+            <p>Use MeshLoc robust or the paper baseline for experiments. Auto is suitable for demonstrations, but a successful result may come from the fallback.</p>
+            <label class="setting-label" for="multisetPoseInput">MultiSet baseline (optional)</label>
+            <input id="multisetPoseInput" type="file" accept=".json,application/json">
+            <p>You can attach a MultiSet VPS pose JSON for the same photo. It is used only to compare results and does not participate in our localization calculation.</p>
+          </details>
+          <button id="localizeButton" class="primary-button" disabled type="button"><span id="localizeLabel">Localize This Photo</span><span aria-hidden="true">↗</span></button>
+          <div id="progressWrap" class="progress-wrap" hidden><div class="progress-track"><span id="progressBar"></span></div><p id="progressText" role="status" aria-live="polite"></p></div>
+          <div class="sample-row">No photo ready yet? <button id="sampleButton" class="text-button" disabled type="button">Try a Sample Photo →</button></div>
+          <p id="errorMessage" class="error-message" role="alert" hidden></p>
+        </section>
+        <section class="card result-card" id="resultCard" hidden>
+          <div class="section-title"><span class="step">02</span><h2 id="resultTitle">Camera Position Found</h2><span class="success-icon" id="successIcon">✓</span></div>
+          <div id="successContent">
+            <p class="result-caption">Room coordinates · meters</p>
+            <div class="coordinates"><div><small>X</small><b id="posX">—</b></div><div><small>Y</small><b id="posY">—</b></div><div><small>Z</small><b id="posZ">—</b></div></div>
+            <p id="resultQuality" class="result-quality"></p>
+            <p id="cameraNote" class="camera-note"></p><p id="multisetComparison" class="camera-note" hidden></p>
+            <div class="downloads"><a id="downloadModel" class="download-button" download="room_with_camera.glb">Download Model with Position ↓</a><a id="downloadPose" class="text-button" download="camera_pose.json">Pose JSON</a></div>
+            <a id="openViewer" class="viewer-link" target="_blank" rel="noopener">Open Standalone 3D Page ↗</a>
+          </div>
+          <div id="failureContent" hidden><p>Not enough reliable matching points were found for this photo.</p><p>Try capturing clear furniture, doors, windows, or wall patterns. Avoid photographing only blank walls, mirrors, or close-up objects.</p><small id="failureReason"></small></div>
+        </section>
+      </aside>
+      <section class="viewer-card" aria-label="3D room and camera position">
+        <div class="viewer-header"><div><span class="viewer-dot"></span><b id="roomName">Your Room</b><span class="view-badge">3D VIEW</span></div><div class="view-tools"><button id="resetView" title="Reset view" type="button">Reset View</button><button id="focusView" type="button" disabled>View Camera Position</button></div></div>
+        <div class="viewer-body"><div id="scene" role="img" aria-label="Rotatable and scalable 3D room model"></div><div id="sceneLoading" class="scene-loading"><span class="spinner"></span><b>Loading room model</b><small>Localization can begin once the room is ready</small></div><div id="sceneHint" class="scene-hint">After you add a photo, a red camera will mark its position</div></div>
+        <div class="viewer-footer"><div class="legend"><span class="red-dot"></span>Camera position and direction</div><div class="viewer-options"><label>Color scheme<select id="colorMode" aria-label="Model color scheme"><option value="original">True color</option><option value="levels">Level colors</option></select></label><label><input type="checkbox" id="showReferences">Show scan positions</label><label class="opacity-control">Opacity<input id="opacity" type="range" min="0.15" max="1" step="0.05" value="0.90" aria-label="Model opacity"></label></div></div>
+        <div class="viewer-tips">Drag to rotate · Scroll to zoom · Hold Shift and drag to pan</div>
+      </section>
+    </div>
+    <footer>ROOM MAP · MULTISET / POLYCAM / 7-SCENES <span>Photo-localization results are saved in the project's local outputs folder.</span></footer>
+  </main>
+  <dialog id="roomDialog" class="room-dialog" aria-labelledby="roomDialogTitle">
+    <form id="roomForm">
+      <div class="dialog-heading"><div><p class="eyebrow">NEW ROOM</p><h2 id="roomDialogTitle">Create Your Room Reference Library</h2></div><button id="closeRoomDialog" class="close-dialog" type="button" aria-label="Close Add Room dialog">×</button></div>
+      <p class="dialog-intro">Upload a room model and reference photos with camera information. Once preparation is complete, you can localize new photos.</p>
+      <label class="field-label" for="newRoomName">Room Name</label><input id="newRoomName" class="text-input" type="text" maxlength="80" placeholder="For example: My Bedroom or Lab">
+      <div class="room-files">
+        <label class="upload-tile" for="roomModelInput"><span class="upload-symbol" aria-hidden="true">◇</span><strong>3D Model</strong><small>GLB · up to 512 MB</small><span class="selected-file" id="roomModelName">Click to select a model</span><input id="roomModelInput" type="file" accept=".glb" required></label>
+        <label class="upload-tile" for="roomRefsInput"><span class="upload-symbol" aria-hidden="true">▧</span><strong>Reference Photos and Coordinates</strong><small>ZIP · up to 4 GB</small><span class="selected-file" id="roomRefsName">Click to select reference data</span><input id="roomRefsInput" type="file" accept=".zip" required></label>
+      </div>
+      <p class="input-explanation">Supports raw Polycam data ZIPs, 7-Scenes, or a ZIP containing photos and <code>references.json</code>. A textured GLB exported by MultiSet can be used directly as the 3D model; combine it with your own posed or synthetic reference images to build a local localization library. The data must include camera intrinsics, capture poses, and the model-coordinate relationship. <a href="/reference-format.json" download="references.json">Download a general-format example ↗</a></p>
+      <details class="import-options"><summary>Data Format and Advanced Options</summary>
+        <label class="field-label" for="roomFormat">Data Format</label><select id="roomFormat"><option value="auto">Detect automatically (recommended)</option><option value="polycam">Raw Polycam data</option><option value="7-scenes">7-Scenes</option><option value="posed-images">Photos with references.json / MultiSet GLB + posed refs</option></select>
+        <div class="stride-row"><label>7-Scenes reference-image sampling interval<input id="trainStride" type="number" min="1" max="10000" value="10"></label><label>Test-image sampling interval<input id="testStride" type="number" min="1" max="10000" value="50"></label></div>
+        <label class="field-label" for="sevenCoordinates">Coordinates from raw 7-Scenes data to GLB</label><select id="sevenCoordinates"><option value="converted">Y-up model provided by this project</option><option value="original">GLB preserves the dataset's original world coordinates</option><option value="custom">Custom 4×4 coordinate transform</option></select>
+        <textarea id="worldTransform" class="text-input" rows="4" hidden aria-label="4-by-4 transform matrix from dataset to GLB" placeholder="[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]"></textarea>
+        <small>Sampling and coordinate options apply only to raw 7-Scenes data; prepared reference packages retain their internal settings. Polycam data and the GLB must be exported from the same scan.</small>
+      </details>
+      <div id="roomUploadProgress" class="room-upload-progress" hidden><div class="progress-track"><span id="roomUploadBar"></span></div><p id="roomUploadText" role="status" aria-live="polite"></p></div>
+      <p id="roomUploadError" class="error-message" role="alert" hidden></p>
+      <button id="prepareRoomButton" class="primary-button" type="submit"><span>Upload and Prepare Room</span><span aria-hidden="true">↗</span></button>
+      <p class="dialog-footnote">Building the library usually takes from several seconds to a few minutes, depending on the number of photos and computer performance. If it fails, you can keep the uploaded files and try again.</p>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -9,3 +9,13 @@ sample_results/
 .pytest_cache/
 .coverage
 *.tmp
+
+synthetic_refs_random/
+ios/WalkingBaseline/Generated/
+ios/WalkingBaseline/*.xcodeproj/
+ios/WalkingBaseline/DerivedData/
+ios/WalkingBaseline/Vendor/
+ios/WalkingBaseline/Resources/Room/
+ios/WalkingBaseline/DerivedData-device/
+*.wifiroom
+Go2_WiFi_Survey_Recorder/recordings/

@@ -1,0 +1,13 @@
+{
+  "distinct_measurements": 603,
+  "holdout": "30-second blocks with 5-second buffer",
+  "available_predictions": [
+    567,
+    595
+  ],
+  "paired_n": 567,
+  "paired_mae_dbm": [
+    3.8144497093540517,
+    3.795674736350115
+  ]
+}

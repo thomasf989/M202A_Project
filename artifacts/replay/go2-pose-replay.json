@@ -1,0 +1,176 @@
+[
+  {
+    "query": 1,
+    "first_route": {
+      "accepted": false
+    },
+    "combined_routes": {
+      "accepted": true,
+      "m": 0.05832641643759399,
+      "deg": 1.974153941152938
+    }
+  },
+  {
+    "query": 2,
+    "first_route": {
+      "accepted": false
+    },
+    "combined_routes": {
+      "accepted": false
+    }
+  },
+  {
+    "query": 3,
+    "first_route": {
+      "accepted": true,
+      "m": 0.024339118326475003,
+      "deg": 2.9631383388627848
+    },
+    "combined_routes": {
+      "accepted": true,
+      "m": 0.036584724471579066,
+      "deg": 2.3589116451827965
+    }
+  },
+  {
+    "query": 4,
+    "first_route": {
+      "accepted": true,
+      "m": 0.01290680930148422,
+      "deg": 1.5792981822979069
+    },
+    "combined_routes": {
+      "accepted": true,
+      "m": 0.020832797741414655,
+      "deg": 1.6283490146404862
+    }
+  },
+  {
+    "query": 5,
+    "first_route": {
+      "accepted": true,
+      "m": 0.06923715453505826,
+      "deg": 6.102260099614474
+    },
+    "combined_routes": {
+      "accepted": true,
+      "m": 0.4015408204764662,
+      "deg": 12.756298498622769
+    }
+  },
+  {
+    "query": 6,
+    "first_route": {
+      "accepted": false
+    },
+    "combined_routes": {
+      "accepted": true,
+      "m": 0.15434172176846309,
+      "deg": 5.877586158359602
+    }
+  },
+  {
+    "query": 7,
+    "first_route": {
+      "accepted": true,
+      "m": 0.2217175442534667,
+      "deg": 3.558775277784828
+    },
+    "combined_routes": {
+      "accepted": false
+    }
+  },
+  {
+    "query": 8,
+    "first_route": {
+      "accepted": false
+    },
+    "combined_routes": {
+      "accepted": true,
+      "m": 0.21742116516468177,
+      "deg": 1.510876789286036
+    }
+  },
+  {
+    "query": 9,
+    "first_route": {
+      "accepted": false
+    },
+    "combined_routes": {
+      "accepted": false
+    }
+  },
+  {
+    "query": 10,
+    "first_route": {
+      "accepted": false
+    },
+    "combined_routes": {
+      "accepted": false
+    }
+  },
+  {
+    "query": 11,
+    "first_route": {
+      "accepted": true,
+      "m": 0.18888258523296392,
+      "deg": 6.581779009798041
+    },
+    "combined_routes": {
+      "accepted": true,
+      "m": 0.14614059205003477,
+      "deg": 6.371102048900269
+    }
+  },
+  {
+    "query": 12,
+    "first_route": {
+      "accepted": false
+    },
+    "combined_routes": {
+      "accepted": true,
+      "m": 0.029796841876042743,
+      "deg": 1.6738834666306346
+    }
+  },
+  {
+    "query": 13,
+    "first_route": {
+      "accepted": false
+    },
+    "combined_routes": {
+      "accepted": true,
+      "m": 0.1976253805507483,
+      "deg": 6.066199237251707
+    }
+  },
+  {
+    "query": 14,
+    "first_route": {
+      "accepted": true,
+      "m": 0.34559133055099606,
+      "deg": 9.632362613648022
+    },
+    "combined_routes": {
+      "accepted": false
+    }
+  },
+  {
+    "query": 15,
+    "first_route": {
+      "accepted": false
+    },
+    "combined_routes": {
+      "accepted": false
+    }
+  },
+  {
+    "query": 16,
+    "first_route": {
+      "accepted": false
+    },
+    "combined_routes": {
+      "accepted": false
+    }
+  }
+]
